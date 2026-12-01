@@ -14,11 +14,6 @@ export async function getStudies(): Promise<DicomDataset[]> {
     `${ORTHANC_USER}:${ORTHANC_PASSWORD}`,
   ).toString("base64");
 
-  console.log("=== DICOMweb Client ===");
-  console.log(
-    `Fetching studies from Orthanc at ${ORTHANC_URL} with user ${ORTHANC_USER} and password ${ORTHANC_PASSWORD}`,
-  );
-
   const response = await fetch(`${ORTHANC_URL}/dicom-web/studies`, {
     headers: {
       Authorization: `Basic ${credentials}`,
