@@ -4,6 +4,7 @@ on:
   push:
     paths:
       - "infrastructure/orthanc/**"
+      - "infrastructure/ohif/**"
       - "tests/integration/**"
       - "requirements-test.txt"
       - ".github/workflows/orthanc-ci.yml"
@@ -24,6 +25,14 @@ jobs:
       - name: Validate Docker Compose
         working-directory: infrastructure/orthanc
         run: docker compose config --quiet
+      
+      - name: Validate OHIF and Nginx Compose configuration
+        working-directory: infrastructure/orthanc
+        run: |
+          docker compose \
+            -f compose.yaml \
+            -f compose.ohif.yaml \
+            config --quiet  
       
       - name: Start OrthanC
         working-directory: infrastructure/orthanc
@@ -68,3 +77,5 @@ jobs:
         if: always()
         working-directory: infrastructure/orthanc
         run: docker compose down -v
+
+
